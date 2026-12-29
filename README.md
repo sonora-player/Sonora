@@ -5,7 +5,7 @@
 Sonora helps audio editors, sound designers, and anyone who works with
 professional audio move quicker from hearing a file to shaping it.
 
-[Website](https://sonora-player.github.io/Sonora/) · [Docs](https://sonora-player.github.io/Sonora/guide/) · [Download](https://github.com/sonora-player/Sonora/releases) · [Roadmap](ROADMAP.md) · [Support Sonora](#support-sonora)
+[Website](https://sonora-player.github.io/Sonora/) · [Docs](https://sonora-player.github.io/Sonora/guide/) · [Download][latest-release] · [Roadmap](ROADMAP.md) · [Support Sonora](#support-sonora)
 
 ---
 
@@ -47,13 +47,15 @@ Full manual: [Docs](https://sonora-player.github.io/Sonora/guide/) · in-app **H
 
 ## Download
 
-Visit **[Releases](https://github.com/sonora-player/Sonora/releases)** for the latest build.
+Open the **[latest release][latest-release]** and choose the asset matching your platform below. `*` stands for the release version.
 
 | Package | Notes |
 | --- | --- |
-| [`Sonora_1.0.9_x64-setup.exe`](https://github.com/sonora-player/Sonora/releases/download/v1.0.9/Sonora_1.0.9_x64-setup.exe) | Windows installer (file associations) |
-| [`Sonora_1.0.9_portable.exe`](https://github.com/sonora-player/Sonora/releases/download/v1.0.9/Sonora_1.0.9_portable.exe) | Windows portable build. Run without installing |
-| [`Sonora_1.0.9_universal.dmg`](https://github.com/sonora-player/Sonora/releases/download/v1.0.9/Sonora_1.0.9_universal.dmg) | macOS Universal (Apple silicon and Intel). Open the disk image and drag Sonora to Applications |
+| [`Sonora_*_x64-setup.exe`][latest-release] | Windows installer (file associations) |
+| [`Sonora_*_portable.exe`][latest-release] | Windows portable build. Run without installing |
+| [`Sonora_*_universal.dmg`][latest-release] | macOS Universal (Apple silicon and Intel). Open the disk image and drag Sonora to Applications |
+
+[latest-release]: https://github.com/sonora-player/Sonora/releases/latest
 
 Windows builds are not code-signed yet. If SmartScreen appears, choose **More info → Run anyway**.
 
