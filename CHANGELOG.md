@@ -1,5 +1,35 @@
 # Changelog
 
+## 1.1.1
+
+Windows x64 · Installer and portable build. For macOS, see [1.0.10](https://github.com/sonora-player/Sonora/releases/tag/v1.0.10).
+
+### Waveform cache and WavPack
+
+- [#1](https://github.com/sonora-player/Sonora/issues/1) · Reuse local waveform overviews after a restart, including per-channel peaks for network recordings. Changes to source size or timestamps, or to a matching WavPack correction file, trigger a rebuild.
+- Choose an SSD, check disk usage, clear the current cache or disable it under **Preferences → Advanced → Waveform cache**. Caching defaults to on. Corrupt or unavailable entries fall back to normal waveform generation.
+- [#2](https://github.com/sonora-player/Sonora/issues/2) · Browse, play, seek, analyze and export selections from WavPack PCM (`.wv`). Hybrid files can use a matching `.wvc` in the same folder. WavPack encoding and DSD are outside this release.
+
+### Playback and analysis
+
+- Reduce repeated seeks when building large PCM WAV overviews. Show a ready waveform without waiting for tags.
+- Read broadcast and iXML metadata from WAV chunks, including tags after the audio data.
+- Stop registering WMA as a supported file type on Windows and macOS.
+- Restore mono and stereo Opus playback. Correct channel counts for some AAC and Matroska files and duration calculations for time-based containers.
+- Exclude LFE and weight surrounds in file loudness for common 5.1 and 7.1 layouts. Include the end of the signal in true-peak analysis.
+
+### Editing and file management
+
+- Read short sections directly from large WAV and WavPack recordings for zoomed waveform detail and clip export.
+- Fix truncated mono MP3 exports and missing audio at the end of standalone MP3 and AAC clips.
+- Keep recognized WavPack correction files with their recordings during in-app rename, copy and move operations. Refuse to replace an unrelated correction file.
+- Fix new filenames being rejected in an opened Windows folder when its short path differs from the full path.
+- Copy both parts of a paired recording before removing the originals on a cross-volume move. Avoid deleting new takes added to a folder while the move is in progress.
+- Reduce repeated searches when scanning large folders. Keep negative loudness measurements numeric in CSV exports and leave unavailable values blank.
+- Protect source files and existing output from failed exports. Check name conflicts before batch renames and preserve Cue points in swaps and undo.
+- Refresh stale file details when an edited folder is reloaded. Round durations correctly at minute boundaries in Details.
+- Complete more Simplified and Traditional Chinese labels for the folder browser, waveform, file list and Details panel.
+
 ## 1.0.10
 
 ### Selections when switching tracks

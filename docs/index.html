@@ -606,11 +606,11 @@
           <figure class="media hero-media">
             <img
               class="site-media"
-              src="https://cdn.jsdelivr.net/gh/sonora-player/Sonora@main/docs/assets/hero.png"
-              data-fallbacks="assets/hero.png|https://fastly.jsdelivr.net/gh/sonora-player/Sonora@main/docs/assets/hero.png|assets/hero.jpg"
-              alt="Sonora main window"
-              width="1600"
-              height="1033"
+              src="assets/hero.png"
+              data-fallbacks="https://cdn.jsdelivr.net/gh/sonora-player/Sonora@main/docs/assets/hero.png|https://fastly.jsdelivr.net/gh/sonora-player/Sonora@main/docs/assets/hero.png"
+              alt="Sonora 1.1.1 displaying a WavPack recording with demonstration waveforms and meter readings"
+              width="1480"
+              height="900"
               decoding="async"
               fetchpriority="high"
             />
@@ -650,6 +650,7 @@
               </p>
               <ul class="bullets">
                 <li>Waveform with playhead, selection and A-B region</li>
+                <li>Reuse waveforms across restarts with a local cache for NAS folders</li>
                 <li>Spectrogram, bars, frequency and waterfall views</li>
                 <li>Cursor readouts for time and frequency</li>
               </ul>
@@ -705,8 +706,8 @@
               <ul class="bullets">
                 <li>Browser tree and details panel</li>
                 <li>Sequential, shuffle, loop one, stop after current</li>
-                <li>Keep position when switching; SCM / DCM click modes</li>
-                <li>WAV, FLAC, MP3, AIFF, OGG, Opus, AAC/M4A, CAF + video audio tracks</li>
+                <li>Keep Position and single-click or double-click playback</li>
+                <li>WavPack (.wv), WAV, FLAC, MP3, AIFF, Ogg Vorbis, Opus, AAC/M4A, CAF and supported video soundtracks</li>
                 <li>Multilingual UI and customizable hotkeys</li>
               </ul>
             </div>
@@ -864,15 +865,15 @@
                 <a class="btn btn-ghost" id="dl-portable" href="https://github.com/sonora-player/Sonora/releases/latest">Portable</a>
               </div>
               <p class="warn">
-                If SmartScreen appears: <strong>More info</strong> →
-                <strong>Run anyway</strong>. Builds are unsigned for now.
+                Windows builds are unsigned. Use the official release page and verify
+                the SHA-256 checksum for your file before opening it.
               </p>
             </div>
             <div class="platform">
               <div class="platform-name">macOS</div>
               <div class="platform-tag">Universal · Apple silicon and Intel</div>
               <div class="actions" style="margin-top: 16px">
-                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/latest">Download for Mac</a>
+                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Download for Mac · 1.0.10</a>
               </div>
               <p class="warn">
                 Not notarized yet. If Gatekeeper blocks the app, right-click
@@ -888,6 +889,7 @@
         <a id="footer-github" href="#">GitHub</a>
         <a href="guide/">Docs</a>
         <a id="footer-releases" href="https://github.com/sonora-player/Sonora/releases/latest">Releases</a>
+        <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">Changelog</a>
         <a href="#support">Support</a>
       </footer>
     </div>
@@ -911,7 +913,8 @@
       document.getElementById("roadmap-link").href = ROADMAP_URL;
       document.getElementById("dl-installer").href = RELEASES_URL;
       document.getElementById("dl-portable").href = RELEASES_URL;
-      document.getElementById("dl-mac").href = RELEASES_URL;
+      // Keep a working Mac download when the latest release only has Windows assets.
+      const macLink = document.getElementById("dl-mac");
 
       const supportOpen = document.getElementById("support-open");
       const supportPanel = document.getElementById("support-panel");
@@ -967,7 +970,7 @@
         let version = "Latest release";
         let installer = RELEASES_URL;
         let portable = RELEASES_URL;
-        let mac = RELEASES_URL;
+        let mac = macLink.href;
         try {
           const res = await fetch(`https://api.github.com/repos/${CONFIG.repo}/releases/latest`);
           if (res.ok) {
@@ -980,7 +983,7 @@
             const port = assets.find(
               (a) => /portable/i.test(a.name) && /\.exe$/i.test(a.name),
             );
-            const dmg = assets.find((a) => /\.dmg$/i.test(a.name));
+            const dmg = assets.find((a) => /_universal\.dmg$/i.test(a.name));
             if (setup) {
               installer = setup.browser_download_url;
               document.getElementById("dl-installer").textContent = "Download Installer";
@@ -991,20 +994,22 @@
             }
             if (dmg) {
               mac = dmg.browser_download_url;
-              document.getElementById("dl-mac").textContent = "Download for Mac";
+              macLink.textContent = "Download for Mac · " + version.replace(/^v/i, "");
             }
           }
         } catch (_) {}
         document.getElementById("footer-version").textContent = version;
         document.getElementById("dl-installer").href = installer;
         document.getElementById("dl-portable").href = portable;
-        document.getElementById("dl-mac").href = mac;
-        document.getElementById("hero-actions").innerHTML = `
-          <a class="btn btn-primary" href="${installer}">Download for Windows</a>
-          <a class="btn btn-primary" href="${mac}">Download for Mac</a>
-          <a class="btn btn-ghost" href="#support">Support Sonora</a>
-          <p class="note">Folder preview · meters · light editing in one window.</p>
-        `;
+        macLink.href = mac;
+        const hero = document.getElementById("hero-actions");
+        const windows = document.createElement("a");
+        windows.className = "btn btn-primary";
+        windows.href = installer;
+        windows.textContent = "Download for Windows";
+        const apple = macLink.cloneNode(true);
+        apple.removeAttribute("id");
+        hero.querySelector('a[href="#download"]').replaceWith(windows, apple);
       }
 
       loadRelease();

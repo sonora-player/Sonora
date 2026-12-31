@@ -1,65 +1,70 @@
 # Sonora
 
-**A fast audition and editing player with loudness metering.**
+**Audition samples, stems and sound effects on Windows and macOS.** Open a folder, listen in place and drag a selected clip into your DAW. Sonora Free works with local drives and network shares without a library import.
 
-Sonora helps audio editors, sound designers, and anyone who works with
-professional audio move quicker from hearing a file to shaping it.
+[Download][latest-release] · [What’s new in 1.1.1](CHANGELOG.md) · [English manual](https://sonora-player.github.io/Sonora/guide/en.html) · [中文手册](https://sonora-player.github.io/Sonora/guide/) · [Website](https://sonora-player.github.io/Sonora/) · [Support Sonora](#support-sonora)
 
-[Website](https://sonora-player.github.io/Sonora/) · [Docs](https://sonora-player.github.io/Sonora/guide/) · [Download][latest-release] · [Roadmap](ROADMAP.md) · [Support Sonora](#support-sonora)
+**中文版速览**　打开文件夹即可试听。Windows 1.1.1 支持 WavPack（`.wv`），重启后也能复用波形概览。使用 NAS 时，建议在 **偏好设置 → 高级 → 波形缓存** 中选择本机 SSD。[下载最新版][latest-release] · [macOS 1.0.10][mac-release] · [更新日志](CHANGELOG.md)
 
----
+![Sonora 1.1.1 with a WavPack file, Cue points, waveform and loudness meters](docs/assets/hero.png)
 
-## What is Sonora?
-
-Sonora is a Windows and macOS desktop player built around **folder-based audition**:
-
-- Open a directory and hear samples / stems in place — no mandatory library
-- SCM / DCM click modes, Keep Position, A-B loop, cues, drag-out clips
-- See level, loudness (EBU R128), and spectrum while you play
-- Batch rename, convert, and CSV export without leaving the player
-
-### Recent highlights (1.0.0)
-
-**Performance** — smoother large folders; leaner waveform/meters; reliable long-file streaming without freezes or skipped audio.
-
-**Stability & security** — safer copy/move/delete; clearer DirectSound errors; in-app–only update checks; file ops stay inside folders you opened; more reliable network-path drag.
-
-## Supported formats
-
-Decoded with Symphonia:
-
-| Format | Description | Extensions |
-| --- | --- | --- |
-| WAV | Wave / Broadcast Wave (BWF) | `.wav` `.wave` `.bwf` |
-| AIFF | Audio Interchange File Format | `.aif` `.aiff` `.aifc` |
-| FLAC | Free Lossless Audio Codec | `.flac` |
-| MP3 | MPEG Audio Layer III | `.mp3` |
-| OGG | Ogg Vorbis | `.ogg` |
-| OPUS | Opus Interactive Audio Codec | `.opus` |
-| AAC / M4A | MPEG-4 AAC (ALAC in MP4/M4A when present) | `.m4a` `.aac` `.mp4` |
-| CAF | Apple Core Audio Format | `.caf` |
-| NCM | NetEase Cloud Music encrypted container (decrypts to MP3/FLAC/M4A/…) | `.ncm` |
-| Video (audio) | Audio track inside video containers | `.mp4` `.m4v` `.mkv` `.webm` `.mov` |
-
-Not supported yet: APE, WavPack, TTA, DSD, WMA, MIDI, tracker modules, AMR, Musepack.
-
-Full manual: [Docs](https://sonora-player.github.io/Sonora/guide/) · in-app **Help → User Manual**.
+*Sonora Free 1.1.1 in dark mode. The folders, waveform and meter values use demonstration data.*
 
 ## Download
 
-Open the **[latest release][latest-release]** and choose the asset matching your platform below. `*` stands for the release version.
+Choose a file under **Assets**. The `*` in each name stands for the version number. Version 1.1.1 is available for Windows. The latest Mac build is [1.0.10][mac-release] and does not yet include the new waveform cache or WavPack support.
 
-| Package | Notes |
-| --- | --- |
-| [`Sonora_*_x64-setup.exe`][latest-release] | Windows installer (file associations) |
-| [`Sonora_*_portable.exe`][latest-release] | Windows portable build. Run without installing |
-| [`Sonora_*_universal.dmg`][latest-release] | macOS Universal (Apple silicon and Intel). Open the disk image and drag Sonora to Applications |
+| Platform | File | How to use it |
+| --- | --- | --- |
+| Windows x64 | [`Sonora_*_x64-setup.exe`][latest-release] | Install for the current user with audio file associations |
+| Windows x64 | [`Sonora_*_portable.exe`][latest-release] | Run the executable directly. Preferences and cache still use local user storage |
+| macOS Universal | [`Sonora_*_universal.dmg`][mac-release] | Open the disk image and drag Sonora to Applications. Supports Apple silicon and Intel |
 
 [latest-release]: https://github.com/sonora-player/Sonora/releases/latest
+[mac-release]: https://github.com/sonora-player/Sonora/releases/tag/v1.0.10
 
-Windows builds are not code-signed yet. If SmartScreen appears, choose **More info → Run anyway**.
+Windows builds are unsigned and macOS builds are not yet notarized. Download from the official release page and compare the SHA-256 checksum with the one published for your file before opening it.
 
-macOS builds are not notarized yet. If Gatekeeper blocks the app, right-click Sonora in Finder and choose **Open**.
+## What’s new in 1.1.1
+
+- **Persistent waveform overviews** ([#1](https://github.com/sonora-player/Sonora/issues/1)). Reopen a file after restarting Sonora and reuse its overview. This is especially useful for large multichannel recordings on a NAS.
+- **WavPack playback** ([#2](https://github.com/sonora-player/Sonora/issues/2)). Open PCM `.wv` files, view individual channel peaks, seek, measure loudness and export a selection.
+- **Playback and editing fixes** include mono and stereo Opus decoding, more accurate channel counts and durations in containers, complete MP3 and AAC clip endings, and safer batch renames. [Full changelog](CHANGELOG.md)
+
+### Using a NAS or a large sample folder
+
+1. Open a file and let Sonora generate its overview once. Caching is on by default.
+2. Go to **Preferences → Advanced → Waveform cache** to choose a local SSD, check disk use, clear the current cache or turn caching off.
+3. Reopen the same path. A change to file size or timestamps triggers a rebuild. If an editor preserves all of these attributes, clear the cache to force a refresh.
+
+Sonora stores overview data in its own `Sonora-Waveforms-v1` subfolder and periodically trims older entries toward a 512 MiB target. Changing folders leaves the previous cache in place. The cache contains no playable audio. Playback, detailed zoom and loudness analysis can still read the source file.
+
+File-list loudness scanning skips audio files over 200 MiB. You can still play them and reuse their waveforms. For less background traffic on a NAS, keep **Analyze Visible Rows** selected or hide all loudness columns.
+
+## Quick start
+
+- **Browse** with **File → Open Folder** or drop a folder onto the window. Choose single-click (SCM) or double-click (DCM) playback. Keep Position lets you compare takes at the same point.
+- **Listen and inspect** with A–B looping, Cue points, spectrum views, peak levels and LUFS metering. Next and Previous follow the current file-list order.
+- **Edit a clip** by dragging on the waveform. Set fades and export or drag the clip to another app. Switching files clears the active selection.
+- **Organize files** with batch rename, conversion and CSV export. Use **Help → User Manual (online)** for the web guide or **Help → About Sonora → Open full manual** for the bundled copy.
+
+## Supported formats
+
+| Input | Extensions | Notes |
+| --- | --- | --- |
+| Wave / Broadcast Wave | `.wav` `.wave` `.bwf` | Includes supported multichannel PCM and BWF metadata |
+| AIFF / AIFF-C | `.aif` `.aiff` `.aifc` | Depends on the audio encoding |
+| WavPack | `.wv` | Modern PCM streams, including multichannel and hybrid files |
+| FLAC / MP3 | `.flac` `.mp3` | Lossless FLAC and MPEG Layer III |
+| Ogg Vorbis / Opus | `.ogg` `.opus` | Opus playback supports mono and stereo |
+| AAC / ALAC | `.aac` `.m4a` `.mp4` | AAC or Apple Lossless in a supported container |
+| Core Audio Format | `.caf` | Supported audio encodings only |
+| NCM | `.ncm` | Requires a supported audio stream |
+| Video containers | `.mp4` `.m4v` `.mkv` `.webm` `.mov` | Plays a supported audio track only |
+
+For hybrid WavPack, open `take.wv` and keep its matching `take.wvc` correction file beside it. The `.wv` plays on its own with lossy audio. In Sonora, renaming, copying or moving a paired recording keeps its recognized correction file with it. If you use another app, keep both files together with matching names.
+
+**Export** supports WAV, floating-point WAV, MP3, Ogg Vorbis and AAC. WavPack encoding, legacy WavPack 1–3, DSD, APE, TTA, WMA, MIDI, tracker modules, AMR and Musepack are unsupported.
 
 ## Support Sonora
 
@@ -73,22 +78,17 @@ development and maintenance going.
 | Ko-fi | International | [ko-fi.com/sonoraaudio](https://ko-fi.com/sonoraaudio) |
 | 爱发电 | 中国大陆 | [afdian.com/a/sonoraaudio](https://afdian.com/a/sonoraaudio) |
 
-Website: [Support Sonora](https://sonora-player.github.io/Sonora/#support)
+[Support Sonora on the website](https://sonora-player.github.io/Sonora/#support)
 
 > Support is entirely voluntary and does not purchase software ownership,
 > priority technical support, or any specific feature commitment.
 >
 > 赞助完全自愿，不代表购买软件所有权、优先技术支持或特定功能承诺。
 
-## Sonora Pro
+## Feedback and roadmap
 
-macOS Universal already ships with Sonora Free. Planned capabilities (no schedule): batch loudness CSV reports, CLI, Linux, library database, loop auto-editing, ASIO, and more — see [ROADMAP.md](ROADMAP.md).
-
-## Feedback
-
-Use [GitHub Issues](https://github.com/sonora-player/Sonora/issues) for bugs and ideas.
+Report bugs or suggest features in [GitHub Issues](https://github.com/sonora-player/Sonora/issues). Include the Sonora version, operating system, audio format and steps to reproduce the problem. See the [roadmap](ROADMAP.md) for future plans.
 
 ## License
 
-[Sonora Freeware License](LICENSE) — free to use the official binaries; source
-code is not published in this repository.
+The [Sonora Freeware License](LICENSE) covers the official binaries. This public repository hosts documentation and releases. The application source is private.

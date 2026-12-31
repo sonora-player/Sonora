@@ -18,7 +18,7 @@
           <img src="../assets/sonora-logo.png" alt="" width="22" height="22" />
           Sonora Docs
         </a>
-        <p class="side-meta">Free · Windows · macOS · v1.0.10</p>
+        <p class="side-meta">Free · Windows · macOS · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">v1.1.1</a></p>
         <nav class="toc">
           <a href="#intro">Overview</a>
           <a href="#install">Install</a>
@@ -78,19 +78,16 @@
             privileges required). It can register common audio file associations.
           </p>
           <h3>Portable</h3>
-          <p>Run <code>Sonora_*_portable.exe</code> without installing.</p>
+          <p>Run <code>Sonora_*_portable.exe</code> without installing. Preferences and cached overviews still use local user storage.</p>
           <h3>Mac</h3>
           <p>
-            Download <code>Sonora_*_universal.dmg</code> from
-            <a href="https://github.com/sonora-player/Sonora/releases/latest">the latest release</a>,
-            open the disk image, and drag Sonora to Applications. Builds are not
-            notarized yet. If Gatekeeper blocks the app, right-click Sonora in
-            Finder and choose <strong>Open</strong>.
+            The current Universal build is <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Sonora 1.0.10 for Mac</a>.
+            Download <code>Sonora_*_universal.dmg</code> under Assets, open the disk image and drag Sonora to Applications.
+            Builds are not yet notarized. The features introduced in 1.1.1 are currently available on Windows.
           </p>
           <h3>SmartScreen</h3>
           <p>
-            Builds are not code-signed yet. If Windows blocks the app, choose
-            <strong>More info</strong> → <strong>Run anyway</strong>.
+            Windows builds are unsigned. Download from the official release page and compare the SHA-256 checksum with the one published for your package.
           </p>
           <h3>Ways to open</h3>
           <table>
@@ -148,8 +145,7 @@
         <section id="formats">
           <h2>Supported formats</h2>
           <p>
-            Sonora decodes with Symphonia. The File List shows these extensions
-            (audio, plus common video containers when an audio track can be probed):
+            The File List shows these extensions. Playback depends on the audio encoding. Video containers play a supported audio track only.
           </p>
           <table>
             <thead>
@@ -159,19 +155,18 @@
               <tr><td>WAV</td><td>Wave / Broadcast Wave (BWF)</td><td>.wav .wave .bwf</td></tr>
               <tr><td>AIFF</td><td>Audio Interchange File Format</td><td>.aif .aiff .aifc</td></tr>
               <tr><td>FLAC</td><td>Free Lossless Audio Codec</td><td>.flac</td></tr>
+              <tr><td>WavPack</td><td>PCM, including multichannel and hybrid files</td><td>.wv</td></tr>
               <tr><td>MP3</td><td>MPEG Audio Layer III</td><td>.mp3</td></tr>
               <tr><td>OGG</td><td>Ogg Vorbis</td><td>.ogg</td></tr>
-              <tr><td>OPUS</td><td>Opus Interactive Audio Codec</td><td>.opus</td></tr>
+              <tr><td>Opus</td><td>Mono or stereo Opus</td><td>.opus</td></tr>
               <tr><td>AAC / M4A</td><td>MPEG-4 AAC (ALAC in MP4/M4A when present)</td><td>.m4a .aac .mp4</td></tr>
               <tr><td>CAF</td><td>Apple Core Audio Format</td><td>.caf</td></tr>
               <tr><td>NCM</td><td>NetEase Cloud Music encrypted container (decrypts to MP3/FLAC/M4A/…)</td><td>.ncm</td></tr>
               <tr><td>Video (audio)</td><td>Audio track inside video containers — not a video player</td><td>.mp4 .m4v .mkv .webm .mov</td></tr>
             </tbody>
           </table>
-          <p>
-            Not supported yet: APE, WavPack, TTA, DSD, WMA, MIDI, tracker modules
-            (IT/XM/S3M/MOD), AMR, Musepack.
-          </p>
+          <p>Open <code>take.wv</code>. For hybrid WavPack, place its matching <code>take.wvc</code> in the same folder to restore lossless audio. In Sonora, renaming, copying or moving a paired recording keeps its recognized correction file with it. If you use another app, keep both files together with matching names. The correction file is not a separate track.</p>
+          <p>Sonora does not encode WavPack. Unsupported inputs include legacy WavPack 1–3, DSD, APE, TTA, WMA, MIDI, tracker modules, AMR and Musepack.</p>
         </section>
 
         <section id="viz">
@@ -181,6 +176,14 @@
             Waveform, Spectrogram (Ctrl+wheel zoom), Waterfall, log/lin analyzers,
             Bars, Oscilloscope. Optional cursor readouts live under Interface preferences.
           </p>
+          <h3 id="waveform-cache">Waveform cache</h3>
+          <p>Let an overview finish once. When you reopen the same file, even after a restart, Sonora reuses its overview if its size and timestamps match. A change to the matching WavPack correction file also invalidates the entry.</p>
+          <ol>
+            <li>Open <strong>Preferences → Advanced → Waveform cache</strong>. Caching is on by default.</li>
+            <li>For network libraries, choose a local SSD. Sonora creates <code>Sonora-Waveforms-v1</code> inside the selected folder. Reset to default returns to the system cache location. Older locations are left intact.</li>
+            <li>Check disk use or choose <strong>Clear cache</strong> and confirm to remove the current folder’s overviews. Use this if an editor preserves both size and timestamps. Disabling the cache keeps existing entries.</li>
+          </ol>
+          <p>Older entries are periodically removed toward a 512 MiB target. The cache stores only waveform overviews. Playback, detailed zoom and loudness analysis may still access the source. If the cache drive is unavailable, Sonora can generate an overview directly from the source.</p>
         </section>
 
         <section id="meters">
@@ -191,7 +194,7 @@
             <li>
               File loudness (LUFS-I / LRA / Peak / True Peak): default
               <strong>Analyze Visible Rows</strong> (follows scrolling); optional
-              <strong>Analyze All Files</strong>. CSV export always finishes needed loudness fields.
+              <strong>Analyze All Files</strong>. CSV export requests missing measurements and leaves unavailable fields blank.
             </li>
             <li><strong>Peak</strong> (sample peak, dBFS) is shown by default and measured with every loudness analysis</li>
             <li><strong>True Peak</strong> (dBTP) uses BS.1770 4× oversampling and is analysed only when that column is shown (or exported in CSV)</li>
@@ -200,13 +203,11 @@
           </ul>
           <h3>Why does LUFS-I differ from a DAW?</h3>
           <p>
-            Loudness follows EBU R128 / BS.1770 strictly, so LUFS-I matches ffmpeg’s
-            <code>ebur128</code> (libebur128) file for file. A DAW (e.g. REAPER) may
-            report a higher LUFS-I for the same file for two common reasons:
+            File loudness follows EBU R128 / BS.1770 principles. In standard 5.1 and 7.1 layouts, Sonora excludes LFE and weights the surround channels. Check routing and gating when comparing a DAW reading with the File List.
           </p>
           <ul>
             <li><strong>Dual-mono</strong>: Sonora measures mono files as one channel (weight 1.0), as BS.1770 defines. DAWs often route the same mono signal to both L and R on a stereo bus, doubling K-weighted power and raising the reading by exactly <strong>3.01 LU</strong>.</li>
-            <li><strong>Partial gating windows</strong>: Sonora counts only complete 400&nbsp;ms gating blocks. Some DAW meters also emit zero-padded partial blocks at 100/200/300&nbsp;ms. For one-shots whose transient sits at the first sample, those partial blocks each contain the whole transient, pass the gate, and pull integrated loudness up by about <strong>1–2 LU</strong>.</li>
+            <li><strong>Short clips</strong> · For files at least 400 ms long, Sonora uses complete 400 ms blocks. Shorter clips get an estimate from the available samples. Padding or different gate timing in a DAW can change the reading.</li>
           </ul>
           <p>Longer notes: <a href="https://github.com/sonora-player/Sonora/blob/main/docs/REAPER-loudness-feedback.md">docs/REAPER-loudness-feedback.md</a>.</p>
         </section>
@@ -240,13 +241,14 @@
         <section id="prefs">
           <h2>Preferences (Ctrl+P)</h2>
           <ul>
-            <li><strong>Sound</strong>: output device and channels; sample rate follows the Windows mixer (ASIO reserved for Pro direction)</li>
+            <li><strong>Sound</strong> selects the output device and channels. The sample rate follows the device mixer.</li>
+            <li><strong>Advanced</strong> includes the <a href="#waveform-cache">waveform cache</a> and export dithering.</li>
             <li><strong>Interface</strong>: theme, density, modules, cursor readouts, taskbar playback indicator</li>
             <li><strong>File List</strong>: SCM/DCM, sticky selection, follow active item, LUFS scan mode, columns</li>
             <li><strong>Hotkeys</strong>: view and customize accelerators</li>
             <li><strong>Drag</strong>: clip folder and export format for drag-out</li>
           </ul>
-          <p>Settings stay on the local machine. Help → Check for Updates downloads installers from GitHub Releases.</p>
+          <p>Settings stay on the local machine. Use <strong>Help → About Sonora → Open full manual</strong> to read the bundled manual offline. <strong>Help → Check for Updates</strong> checks GitHub Releases. On macOS the app opens the download page.</p>
         </section>
 
         <section id="keys">
@@ -271,11 +273,11 @@
         <section id="faq">
           <h2>FAQ</h2>
           <h3>Blocked by Windows?</h3>
-          <p>Unsigned build — use More info → Run anyway.</p>
+          <p>Windows may warn about unsigned builds. Verify the source and published checksum before opening a file.</p>
           <h3>Empty loudness columns?</h3>
-          <p>Wait for analysis (visible rows by default) or use Refresh Loudness. Very long videos may be skipped. True Peak is analysed only when that column is shown (or exported in CSV). Enable Loudness safe range from the LUFS button if you want green/red marking.</p>
+          <p>Wait for analysis (visible rows by default) or use Refresh Loudness. File analysis skips audio over 200 MiB, video over 10 minutes or 1 GiB, and video over 100 MiB if the duration is unknown. These limits do not apply to waveform caching. True Peak is analysed only when that column is shown (or exported in CSV). Enable Loudness safe range from the LUFS button if you want green/red marking.</p>
           <h3>LUFS-I differs from my DAW?</h3>
-          <p>See <a href="#meters">Why does LUFS-I differ from a DAW?</a> under Meters &amp; loudness. Typical offsets: dual-mono ≈ +3.01 LU, or partial gating windows ≈ +1–2 LU on short one-shots.</p>
+          <p>See <a href="#meters">Why does LUFS-I differ from a DAW?</a> for details on dual-mono routing and short clips.</p>
           <h3>Is audio uploaded?</h3>
           <p>No. Audition and analysis run locally.</p>
           <h3>Feedback</h3>
