@@ -865,8 +865,9 @@
                 <a class="btn btn-ghost" id="dl-portable" href="https://github.com/sonora-player/Sonora/releases/latest">Portable</a>
               </div>
               <p class="warn">
-                Windows builds are unsigned. Use the official release page and verify
-                the SHA-256 checksum for your file before opening it.
+                Windows builds are unsigned. Check the SHA-256 checksum for your version on the
+                <a href="https://github.com/sonora-player/Sonora/releases">Releases page</a>
+                before opening a download.
               </p>
             </div>
             <div class="platform">
@@ -897,6 +898,7 @@
     <script>
       const CONFIG = {
         repo: "sonora-player/Sonora",
+        windowsFallback: "1.1.1",
         support: {
           kofi: "https://ko-fi.com/sonoraaudio",
           afdian: "https://afdian.com/a/sonoraaudio",
@@ -911,8 +913,6 @@
       document.getElementById("footer-github").href = REPO_URL;
       document.getElementById("footer-releases").href = RELEASES_URL;
       document.getElementById("roadmap-link").href = ROADMAP_URL;
-      document.getElementById("dl-installer").href = RELEASES_URL;
-      document.getElementById("dl-portable").href = RELEASES_URL;
       // Keep a working Mac download when the latest release only has Windows assets.
       const macLink = document.getElementById("dl-mac");
 
@@ -967,46 +967,52 @@
       document.querySelectorAll("img.site-media").forEach(bindMediaFallback);
 
       async function loadRelease() {
-        let version = "Latest release";
-        let installer = RELEASES_URL;
-        let portable = RELEASES_URL;
-        let mac = macLink.href;
+        // A fallback is always labelled with its own version. The Releases link
+        // continues to follow GitHub's Latest even when the API is unavailable.
+        const fallback = CONFIG.windowsFallback;
+        const files = REPO_URL + "/releases/download/v" + fallback + "/Sonora_" + fallback;
+        const installer = document.getElementById("dl-installer");
+        const portable = document.getElementById("dl-portable");
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4500);
+        let release;
         try {
-          const res = await fetch(`https://api.github.com/repos/${CONFIG.repo}/releases/latest`);
-          if (res.ok) {
-            const data = await res.json();
-            version = data.tag_name || version;
-            const assets = data.assets || [];
-            const setup = assets.find(
-              (a) => /setup\.exe$/i.test(a.name) || (/Sonora_.*\.exe$/i.test(a.name) && !/portable/i.test(a.name)),
-            );
-            const port = assets.find(
-              (a) => /portable/i.test(a.name) && /\.exe$/i.test(a.name),
-            );
-            const dmg = assets.find((a) => /_universal\.dmg$/i.test(a.name));
-            if (setup) {
-              installer = setup.browser_download_url;
-              document.getElementById("dl-installer").textContent = "Download Installer";
-            }
-            if (port) {
-              portable = port.browser_download_url;
-              document.getElementById("dl-portable").textContent = "Download Portable";
-            }
-            if (dmg) {
-              mac = dmg.browser_download_url;
-              macLink.textContent = "Download for Mac · " + version.replace(/^v/i, "");
-            }
-          }
-        } catch (_) {}
-        document.getElementById("footer-version").textContent = version;
-        document.getElementById("dl-installer").href = installer;
-        document.getElementById("dl-portable").href = portable;
-        macLink.href = mac;
+          const res = await fetch(`https://api.github.com/repos/${CONFIG.repo}/releases/latest`, {
+            signal: controller.signal,
+          });
+          if (res.ok) release = await res.json();
+        } catch (_) {
+          // The direct links below also work when the REST API is blocked.
+        } finally {
+          clearTimeout(timeout);
+        }
+        const assets = Array.isArray(release?.assets) ? release.assets : [];
+        const tag = release?.tag_name;
+        const version = typeof tag === "string" ? tag.replace(/^v/i, "") : "";
+        function asset(suffix) {
+          if (!/^\d+\.\d+\.\d+$/.test(version)) return null;
+          const name = "Sonora_" + version + suffix;
+          const url = REPO_URL + "/releases/download/" + tag + "/" + name;
+          return assets.some((a) => a?.name === name && a.browser_download_url === url) ? url : null;
+        }
+        const setup = asset("_x64-setup.exe");
+        const port = asset("_portable.exe");
+        const dmg = asset("_universal.dmg");
+        installer.href = setup || files + "_x64-setup.exe";
+        portable.href = port || files + "_portable.exe";
+        installer.textContent = setup ? "Download Installer" : "Installer · " + fallback;
+        portable.textContent = port ? "Download Portable" : "Portable · " + fallback;
+        if (dmg) {
+          macLink.href = dmg;
+          macLink.textContent = "Download for Mac · " + version;
+        }
+        document.getElementById("footer-version").textContent =
+          setup || port || dmg ? tag : "Windows " + fallback;
         const hero = document.getElementById("hero-actions");
         const windows = document.createElement("a");
         windows.className = "btn btn-primary";
-        windows.href = installer;
-        windows.textContent = "Download for Windows";
+        windows.href = installer.href;
+        windows.textContent = setup ? "Download for Windows" : "Windows · " + fallback;
         const apple = macLink.cloneNode(true);
         apple.removeAttribute("id");
         hero.querySelector('a[href="#download"]').replaceWith(windows, apple);
