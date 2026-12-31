@@ -18,7 +18,7 @@
           <img src="../assets/sonora-logo.png" alt="" width="22" height="22" />
           Sonora Docs
         </a>
-        <p class="side-meta">Free · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">Windows 1.1.2</a><br /><a href="#mac">macOS 1.1.1 Universal</a></p>
+        <p class="side-meta">Free · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">Windows 1.1.2</a><br /><a href="#mac">macOS 1.1.2 Universal</a></p>
         <nav class="toc">
           <a href="#intro">Overview</a>
           <a href="#install">Install</a>
@@ -39,7 +39,7 @@
           <a href="../index.html">Website</a>
           <a href="index.html">中文</a>
           <a href="https://github.com/sonora-player/Sonora/releases/latest">Download for Windows</a>
-          <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download for Mac · 1.1.1</a>
+          <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg">Download for Mac · 1.1.2</a>
         </div>
       </aside>
 
@@ -81,13 +81,14 @@
           <h3>Portable</h3>
           <p>Run <code>Sonora_*_portable.exe</code> without installing. Preferences and cached overviews still use local user storage.</p>
           <h3 id="mac">macOS 11 or later · Apple silicon and Intel</h3>
-          <p><a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download Sonora 1.1.1 Universal</a> · <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256">SHA-256 file</a> · <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.1.1">Release notes</a></p>
+          <p><a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg">Download Sonora 1.1.2 Universal</a> · <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg.sha256">SHA-256 file</a> · <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.1.2">Release notes</a></p>
           <ol>
-            <li>Keep the DMG and checksum file together with their original names. In Terminal, from that folder, run <code>shasum -a 256 -c Sonora_1.1.1_universal.dmg.sha256</code>. Look for <code>OK</code>. Stop if the checksum does not match.</li>
+            <li>Keep the DMG and checksum file together with their original names. In Terminal, from that folder, run <code>shasum -a 256 -c Sonora_1.1.2_universal.dmg.sha256</code>. Look for <code>OK</code>. Stop if the checksum does not match.</li>
             <li>Quit the previous version of Sonora. Open the disk image and drag Sonora to Applications. Eject the disk image and launch Sonora from Applications.</li>
-            <li>Mac 1.1.1 has an ad-hoc signature and has not been notarized by Apple. If macOS blocks the first launch, confirm the download source and checksum, then review <a href="https://support.apple.com/en-us/102445">Apple’s security guidance</a>. Do not open a file flagged as damaged or malicious.</li>
+            <li>Mac 1.1.2 has an ad-hoc signature and has not been notarized by Apple. If macOS blocks the first launch, confirm the download source and checksum, then review <a href="https://support.apple.com/en-us/102445">Apple’s security guidance</a>. Do not open a file flagged as damaged or malicious.</li>
           </ol>
-          <p>In Finder, choose Open With → Sonora, or drop files and folders into the window. Mac 1.1.1 supports WavPack and local waveform caching. Mount a NAS share in Finder and select it under Network in the browser. Keep the cache on a local SSD.</p>
+          <p>In Finder, choose Open With → Sonora, or drop files and folders into the window. Sonora 1.1.2 starts playing the selected recording while it loads the rest of the folder. Mount a NAS share in Finder and select it under Network in the browser. Keep the cache on a local SSD.</p>
+          <p>If GitHub limits update checks, Sonora uses the official site to find Mac releases and checks the published checksum. Choosing to update opens the download page. You install the app manually.</p>
           <h3>SmartScreen</h3>
           <p>
             Windows builds are unsigned. Download from the official release page and compare the SHA-256 checksum with the one published for your package.
@@ -219,6 +220,7 @@
           <h2>Selection · Cue · A-B</h2>
           <h3>Drag original files</h3>
           <p>Drag one or more rows from the file list into Explorer, Finder or an audio editor that accepts files. Windows 1.1.2 preserves mapped drive letters and UNC network paths. The destination app needs access to those paths, so check its user account and permissions.</p>
+          <p>On Mac, mount the share in Finder. Hold ⌘ and click several rows, then drag the selection into your editor. Sonora preserves the order and leaves the clipboard intact. After reconnecting, press ⌘R to refresh. If a drag cannot start, check the status bar.</p>
           <p>When you copy or drag a hybrid WavPack recording on Mac, Sonora includes the matching <code>.wvc</code> correction file if recognized. The waveform cache contains no playable audio. If your editor cannot access the share, copy the file locally or use the selection handle to render a clip.</p>
           <h3>Work with a selection</h3>
           <ul>

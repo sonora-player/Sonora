@@ -874,12 +874,12 @@
               <div class="platform-name">macOS</div>
               <div class="platform-tag">11+ · Universal · Apple silicon and Intel</div>
               <div class="actions" style="margin-top: 16px">
-                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download for Mac · 1.1.1</a>
-                <a class="btn btn-ghost" id="dl-mac-sha" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256">SHA-256</a>
+                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg">Download for Mac · 1.1.2</a>
+                <a class="btn btn-ghost" id="dl-mac-sha" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg.sha256">SHA-256</a>
               </div>
               <p class="warn">
                 Verify the checksum, open the DMG and drag Sonora to Applications.
-                Mac 1.1.1 is signed ad hoc and has not been notarized by Apple.
+                Mac 1.1.2 is signed ad hoc and has not been notarized by Apple.
                 <a href="guide/en.html#mac">Installation guide</a> · <a href="guide/#mac" lang="zh-Hans">安装说明</a>
               </p>
             </div>
@@ -901,6 +901,7 @@
       const CONFIG = {
         repo: "sonora-player/Sonora",
         windowsFallback: "1.1.2",
+        macFallback: "1.1.2",
         support: {
           kofi: "https://ko-fi.com/sonoraaudio",
           afdian: "https://afdian.com/a/sonoraaudio",
@@ -991,8 +992,20 @@
         const assets = Array.isArray(release?.assets) ? release.assets : [];
         const tag = release?.tag_name;
         const version = typeof tag === "string" ? tag.replace(/^v/i, "") : "";
+        // A delayed response must not send visitors back to an older build.
+        function currentOrNewer(minimum) {
+          const offered = version.split(".").map(Number);
+          const known = minimum.split(".").map(Number);
+          for (let i = 0; i < 3; i++) {
+            if (offered[i] !== known[i]) return offered[i] > known[i];
+          }
+          return true;
+        }
         function asset(suffix) {
           if (!/^\d+\.\d+\.\d+$/.test(version)) return null;
+          if (release?.prerelease || release?.draft) return null;
+          const minimum = suffix.startsWith("_universal") ? CONFIG.macFallback : CONFIG.windowsFallback;
+          if (!currentOrNewer(minimum)) return null;
           const name = "Sonora_" + version + suffix;
           const url = REPO_URL + "/releases/download/" + tag + "/" + name;
           return assets.some((a) => a?.name === name && a.browser_download_url === url) ? url : null;
@@ -1011,7 +1024,7 @@
           document.getElementById("dl-mac-sha").href = dmgSha;
         }
         document.getElementById("footer-version").textContent =
-          setup || port || dmg ? tag : "Windows " + fallback;
+          setup || port || (dmg && dmgSha) ? tag : "Windows " + fallback;
         const hero = document.getElementById("hero-actions");
         const windows = document.createElement("a");
         windows.className = "btn btn-primary";

@@ -2,11 +2,11 @@
 
 **Audition samples, stems and sound effects on Windows and macOS.** Open a folder, listen in place and drag a selected clip into your DAW. Sonora Free works with local drives and network shares without a library import.
 
-[Windows 1.1.2][latest-release] · [Mac 1.1.1][mac-dmg] · [What’s new](CHANGELOG.md) · [English manual](https://sonora-player.github.io/Sonora/guide/en.html) · [中文手册](https://sonora-player.github.io/Sonora/guide/) · [Website](https://sonora-player.github.io/Sonora/) · [Support Sonora](#support-sonora)
+[Windows 1.1.2][latest-release] · [Mac 1.1.2][mac-dmg] · [What’s new](CHANGELOG.md) · [English manual](https://sonora-player.github.io/Sonora/guide/en.html) · [中文手册](https://sonora-player.github.io/Sonora/guide/) · [Website](https://sonora-player.github.io/Sonora/) · [Support Sonora](#support-sonora)
 
-**中文版速览**　打开文件夹即可试听。Windows 1.1.2 修复了从 NAS 拖出音频文件的问题。macOS 1.1.1 现已支持 WavPack（`.wv`）和跨会话波形缓存。使用 NAS 时，建议在 **偏好设置 → 高级 → 波形缓存** 中选择本机 SSD。Mac 版采用 ad-hoc 签名，未经 Apple 公证。请先核对校验值，再把 Sonora 拖入「应用程序」。
+**中文版速览**　打开文件夹即可试听。Windows 1.1.2 修复了从 NAS 拖出音频文件的问题。macOS 1.1.2 可从已挂载的共享目录多选拖出音频。从访达打开单个文件时会先播放，再补全同目录列表。两端均支持 WavPack 和跨会话波形缓存。使用 NAS 时，建议在 **偏好设置 → 高级 → 波形缓存** 中选择本机 SSD。Mac 版采用 ad-hoc 签名，未经 Apple 公证。请先核对校验值，再把 Sonora 拖入「应用程序」。
 
-[Windows 下载][latest-release] · [Mac 通用版 1.1.1][mac-dmg] · [Mac 校验文件][mac-sha] · [安装说明](https://sonora-player.github.io/Sonora/guide/#mac) · [更新日志](CHANGELOG.md)
+[Windows 下载][latest-release] · [Mac 通用版 1.1.2][mac-dmg] · [Mac 校验文件][mac-sha] · [安装说明](https://sonora-player.github.io/Sonora/guide/#mac) · [更新日志](CHANGELOG.md)
 
 ![Sonora 1.1.1 with a WavPack file, Cue points, waveform and loudness meters](docs/assets/hero.png)
 
@@ -14,20 +14,20 @@
 
 ## Download
 
-Windows and Mac builds ship separately. For Windows 1.1.2, choose an installer or portable executable under **Assets**. [Mac 1.1.1][mac-release] includes WavPack playback and the persistent waveform cache.
+Choose the installer or portable executable for Windows. The [Mac 1.1.2 release][mac-release] includes one Universal disk image for Apple silicon and Intel.
 
 | Platform | File | How to use it |
 | --- | --- | --- |
 | Windows x64 | [`Sonora_*_x64-setup.exe`][latest-release] | Install for the current user with audio file associations |
 | Windows x64 | [`Sonora_*_portable.exe`][latest-release] | Run the executable directly. Preferences and cache still use local user storage |
-| macOS 11+ · Apple silicon and Intel | [`Sonora_1.1.1_universal.dmg`][mac-dmg] · [SHA-256][mac-sha] | Open the disk image and drag Sonora to Applications |
+| macOS 11+ · Apple silicon and Intel | [`Sonora_1.1.2_universal.dmg`][mac-dmg] · [SHA-256][mac-sha] | Open the disk image and drag Sonora to Applications |
 
 [latest-release]: https://github.com/sonora-player/Sonora/releases/latest
-[mac-release]: https://github.com/sonora-player/Sonora/releases/tag/v1.1.1
-[mac-dmg]: https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg
-[mac-sha]: https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256
+[mac-release]: https://github.com/sonora-player/Sonora/releases/tag/v1.1.2
+[mac-dmg]: https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg
+[mac-sha]: https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg.sha256
 
-Verify your download against its matching SHA-256 file. Windows builds are unsigned. Mac 1.1.1 has an ad-hoc signature and has not been notarized by Apple. If macOS blocks the first launch, confirm the source and checksum before reviewing [Apple’s guidance](https://support.apple.com/en-us/102445). [Mac installation guide](https://sonora-player.github.io/Sonora/guide/en.html#mac)
+Verify your download against its matching SHA-256 file. Windows builds are unsigned. Mac 1.1.2 has an ad-hoc signature and has not been notarized by Apple. If macOS blocks the first launch, confirm the source and checksum before reviewing [Apple’s guidance](https://support.apple.com/en-us/102445). [Mac installation guide](https://sonora-player.github.io/Sonora/guide/en.html#mac)
 
 ## What’s new
 
@@ -35,9 +35,15 @@ Verify your download against its matching SHA-256 file. Windows builds are unsig
 
 **Windows file drag from a NAS.** Drag one or more files from a mapped drive or UNC share into Explorer or an audio editor that accepts file drops. Sonora preserves the original paths and leaves the clipboard alone. The receiving app needs access to the share. If a drag cannot start, check the status bar.
 
-### Mac 1.1.1
+### Mac 1.1.2
 
-- Open audio from Finder, copy files with their matching WavPack corrections and browse mounted network shares. Press ⌘↑ for the parent folder, ⌘R to refresh and ⌘ + comma for Preferences.
+- Mount a share in Finder and drag one or more tracks into Finder or a compatible editor. The receiving app needs access to the share. Sonora keeps the selection order, includes matching WavPack correction files and leaves the clipboard intact.
+- Open a file from Finder and start playback while Sonora lists the rest of the folder. After reconnecting to a share, press ⌘R to refresh.
+- If GitHub limits update checks, Sonora can find the verified Mac release through the official site.
+
+### Mac playback and shortcuts
+
+- Press ⌘↑ for the parent folder and ⌘ + comma for Preferences.
 - Switching between mono and surround recordings on a fixed stereo Core Audio device avoids unnecessary restarts of the audio stream.
 - Check for Updates finds a compatible Mac download even if the latest Windows build has a different version number.
 

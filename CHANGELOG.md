@@ -2,9 +2,18 @@
 
 ## 1.1.2
 
-Windows x64 · [Installer, portable executable and SHA-256 files](https://github.com/sonora-player/Sonora/releases/tag/v1.1.2).
+[Windows x64 installer and portable build](https://github.com/sonora-player/Sonora/releases/tag/v1.1.2) · [macOS Universal DMG](https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg) · [Mac SHA-256](https://github.com/sonora-player/Sonora/releases/download/v1.1.2/Sonora_1.1.2_universal.dmg.sha256)
 
-### Dragging files from network shares
+### macOS Universal
+
+- Open a recording in Finder while Sonora loads the rest of the folder in the background. An earlier folder scan or metadata lookup can no longer replace a newer selection.
+- Drag multiple tracks from a share mounted in Finder. Sonora preserves the selection order and passes file URLs to the destination without checking each ordinary audio file over the network first. Matching WavPack correction files travel with the recording.
+- Check for Updates can use the Sonora site when GitHub limits requests. It compares the Mac checksum with the one published on the release.
+- Requires macOS 11 or later. The app is signed ad hoc and has not been notarized by Apple. Verify the checksum, then drag Sonora to Applications. [Installation guide](https://sonora-player.github.io/Sonora/guide/en.html#mac)
+
+**中文**　Mac 版从访达打开音频时先播放，后台加载目录，旧请求不会覆盖新选择。优化从已挂载的 NAS 多选拖出文件，保留顺序、剪贴板内容与匹配的 WavPack 校正文件。GitHub 限流时可从官网查找 Mac 更新。支持 macOS 11 及以上的 Apple 芯片和 Intel。使用 ad-hoc 签名，未经 Apple 公证。请先核对校验值，再按[安装说明](https://sonora-player.github.io/Sonora/guide/#mac)操作。
+
+### Windows · Dragging files from network shares
 
 - Fixed a Windows issue that prevented dragging audio from a NAS into Explorer and compatible editors even when the file played normally.
 - File-list drags preserve mapped drive letters, UNC paths and the order of selected files. Sonora no longer silently skips entries or replaces the clipboard when a drag cannot start.
