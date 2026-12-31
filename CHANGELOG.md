@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.1.2
+
+Windows x64 · [Installer, portable executable and SHA-256 files](https://github.com/sonora-player/Sonora/releases/tag/v1.1.2).
+
+### Dragging files from network shares
+
+- Fixed a Windows issue that prevented dragging audio from a NAS into Explorer and compatible editors even when the file played normally.
+- File-list drags preserve mapped drive letters, UNC paths and the order of selected files. Sonora no longer silently skips entries or replaces the clipboard when a drag cannot start.
+- Cancelling a gesture or switching windows clears the pending drag. The status bar now reports failures to start a drag.
+
+**中文**　修复 Windows 下 NAS 音频可以播放却无法从文件列表拖出的问题。支持映射盘和 UNC 共享路径，多选时保留原有顺序。启动拖拽失败时会在状态栏提示，剪贴板内容不受影响。接收软件需能访问原始文件。
+
 ## 1.1.1
 
 Windows x64 · Installer and portable build. For macOS, see [1.0.10](https://github.com/sonora-player/Sonora/releases/tag/v1.0.10).

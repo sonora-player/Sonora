@@ -2,9 +2,9 @@
 
 **Audition samples, stems and sound effects on Windows and macOS.** Open a folder, listen in place and drag a selected clip into your DAW. Sonora Free works with local drives and network shares without a library import.
 
-[Download][latest-release] · [What’s new in 1.1.1](CHANGELOG.md) · [English manual](https://sonora-player.github.io/Sonora/guide/en.html) · [中文手册](https://sonora-player.github.io/Sonora/guide/) · [Website](https://sonora-player.github.io/Sonora/) · [Support Sonora](#support-sonora)
+[Download][latest-release] · [What’s new in 1.1.2](CHANGELOG.md) · [English manual](https://sonora-player.github.io/Sonora/guide/en.html) · [中文手册](https://sonora-player.github.io/Sonora/guide/) · [Website](https://sonora-player.github.io/Sonora/) · [Support Sonora](#support-sonora)
 
-**中文版速览**　打开文件夹即可试听。Windows 1.1.1 支持 WavPack（`.wv`），重启后也能复用波形概览。使用 NAS 时，建议在 **偏好设置 → 高级 → 波形缓存** 中选择本机 SSD。[下载最新版][latest-release] · [macOS 1.0.10][mac-release] · [更新日志](CHANGELOG.md)
+**中文版速览**　打开文件夹即可试听。Windows 1.1.2 修复了 NAS 音频能播放却无法从文件列表拖出的问题。支持 WavPack（`.wv`）和跨会话波形缓存。使用 NAS 时，建议在 **偏好设置 → 高级 → 波形缓存** 中选择本机 SSD。[下载最新版][latest-release] · [macOS 1.0.10][mac-release] · [更新日志](CHANGELOG.md)
 
 ![Sonora 1.1.1 with a WavPack file, Cue points, waveform and loudness meters](docs/assets/hero.png)
 
@@ -12,7 +12,7 @@
 
 ## Download
 
-Choose a file under **Assets**. The `*` in each name stands for the version number. Version 1.1.1 is available for Windows. The latest Mac build is [1.0.10][mac-release] and does not yet include the new waveform cache or WavPack support.
+Choose a file under **Assets**. The `*` in each name stands for the version number. Version 1.1.2 is available for Windows. The latest Mac build is [1.0.10][mac-release] and does not yet include the new waveform cache or WavPack support.
 
 | Platform | File | How to use it |
 | --- | --- | --- |
@@ -25,7 +25,11 @@ Choose a file under **Assets**. The `*` in each name stands for the version numb
 
 Windows builds are unsigned and macOS builds are not yet notarized. Download from the official release page and compare the SHA-256 checksum with the one published for your file before opening it.
 
-## What’s new in 1.1.1
+## What’s new in 1.1.2
+
+**Windows file drag from a NAS.** Drag one or more files from a mapped drive or UNC share into Explorer or an audio editor that accepts file drops. Sonora preserves the original paths and leaves the clipboard alone. The receiving app needs access to the share. If a drag cannot start, check the status bar.
+
+### Also included from 1.1.1
 
 - **Persistent waveform overviews** ([#1](https://github.com/sonora-player/Sonora/issues/1)). Reopen a file after restarting Sonora and reuse its overview. This is especially useful for large multichannel recordings on a NAS.
 - **WavPack playback** ([#2](https://github.com/sonora-player/Sonora/issues/2)). Open PCM `.wv` files, view individual channel peaks, seek, measure loudness and export a selection.

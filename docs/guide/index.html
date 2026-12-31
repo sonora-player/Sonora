@@ -15,7 +15,7 @@
           <img src="../assets/sonora-logo.png" alt="" width="22" height="22" />
           Sonora Docs
         </a>
-        <p class="side-meta">Free · Windows · macOS · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">v1.1.1</a></p>
+        <p class="side-meta">Free · Windows · macOS · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">v1.1.2</a></p>
         <nav class="toc">
           <a href="#intro">简介</a>
           <a href="#install">安装与启动</a>
@@ -65,7 +65,7 @@
           <h3>便携版</h3>
           <p>直接运行 <code>Sonora_*_portable.exe</code>，无需安装。便携版的偏好设置和波形缓存仍保存在本机用户目录。</p>
           <h3>Mac</h3>
-          <p>当前的 Mac 通用版为 <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Sonora 1.0.10</a>。在 Assets 中下载 <code>Sonora_*_universal.dmg</code>，打开磁盘映像，将 Sonora 拖入「应用程序」。目前构建尚未公证。1.1.1 的新功能目前仅在 Windows 版提供。</p>
+          <p>当前的 Mac 通用版为 <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Sonora 1.0.10</a>。在 Assets 中下载 <code>Sonora_*_universal.dmg</code>，打开磁盘映像，将 Sonora 拖入「应用程序」。目前构建尚未公证。1.1.1 和 1.1.2 的新功能与修复目前仅在 Windows 版提供。</p>
           <h3>SmartScreen</h3>
           <p>目前 Windows 版本尚未代码签名。请从官方发行页下载，在运行前核对对应安装包或便携版的 SHA-256 校验值。</p>
           <h3>打开方式</h3>
@@ -220,6 +220,9 @@
 
         <section id="edit">
           <h2>选区 · Cue · A-B</h2>
+          <h3>拖出原文件</h3>
+          <p>在文件列表中按住一行或多选的文件，拖到资源管理器或支持文件拖入的音频软件。Windows 1.1.2 会保留映射盘盘符或 UNC 共享路径。接收软件也需要能访问这些路径，尤其要留意它是否以不同的用户或权限运行。</p>
+          <p>波形缓存里没有可用的音频副本。若目标软件无法访问 NAS，可先复制到本地，或使用下方的选区拖拽功能生成片段。</p>
           <h3>选区</h3>
           <p>在波形上拖动创建选区；可循环选区、复制到 A-B、或导出为文件（WAV / float WAV / MP3 / OGG / AAC 等，含增益与淡入淡出；无需 ffmpeg）。也可拖拽选区句柄到资源管理器或 DAW。</p>
           <h3>Cue</h3>
