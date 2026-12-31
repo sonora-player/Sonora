@@ -5,6 +5,12 @@
 - 接口超时、限流或缺少某个文件时，Windows 对应按钮会标出 `CONFIG.windowsFallback` 的具体版本并直达已核验的附件。Mac 按钮和校验链接（`dl-mac`、`dl-mac-sha`）成对更新。缺少其中任意一个附件时，两个链接都保留上次核验的版本。备用地址不宣称是最新版。
 - 安装包与校验文件都带版本号。不要拼接 `/releases/latest/download/Sonora_1.1.1_…`，GitHub 不会自动替换文件名中的版本号。
 
+## Mac 版本查询
+
+[Mac 公开下载信息](https://sonora-player.github.io/Sonora/mac-release.json) 只记录当前可下载的 macOS Universal 版本、官方 DMG 直链和 SHA-256。GitHub API 限流或暂时不可用时，播放器可从官网读取这份信息。播放器仅打开 GitHub 发行页，安装仍由用户完成。
+
+每次发布 Mac 版，在匿名回下载并复核校验值后，将 `docs/mac-release.json` 与官网 Mac 下载按钮、校验文件链接一起更新。Windows 单独发布时保持这三项不变。请勿在此文件中加入开发配置或凭据。
+
 ## 后续发布
 
 1. 上传实际构建并测试过的安装包及其校验文件。命名沿用 `Sonora_*_x64-setup.exe`、`Sonora_*_portable.exe`、`Sonora_*_universal.dmg`，星号代表版本号。
