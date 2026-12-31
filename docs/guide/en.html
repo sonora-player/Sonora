@@ -18,7 +18,7 @@
           <img src="../assets/sonora-logo.png" alt="" width="22" height="22" />
           Sonora Docs
         </a>
-        <p class="side-meta">Free · Windows · macOS · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">v1.1.2</a></p>
+        <p class="side-meta">Free · <a href="https://github.com/sonora-player/Sonora/blob/main/CHANGELOG.md">Windows 1.1.2</a><br /><a href="#mac">macOS 1.1.1 Universal</a></p>
         <nav class="toc">
           <a href="#intro">Overview</a>
           <a href="#install">Install</a>
@@ -38,7 +38,8 @@
         <div class="side-links">
           <a href="../index.html">Website</a>
           <a href="index.html">中文</a>
-          <a href="https://github.com/sonora-player/Sonora/releases/latest">Download</a>
+          <a href="https://github.com/sonora-player/Sonora/releases/latest">Download for Windows</a>
+          <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download for Mac · 1.1.1</a>
         </div>
       </aside>
 
@@ -79,12 +80,14 @@
           </p>
           <h3>Portable</h3>
           <p>Run <code>Sonora_*_portable.exe</code> without installing. Preferences and cached overviews still use local user storage.</p>
-          <h3>Mac</h3>
-          <p>
-            The current Universal build is <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Sonora 1.0.10 for Mac</a>.
-            Download <code>Sonora_*_universal.dmg</code> under Assets, open the disk image and drag Sonora to Applications.
-            Builds are not yet notarized. The changes in 1.1.1 and 1.1.2 are currently available on Windows.
-          </p>
+          <h3 id="mac">macOS 11 or later · Apple silicon and Intel</h3>
+          <p><a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download Sonora 1.1.1 Universal</a> · <a href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256">SHA-256 file</a> · <a href="https://github.com/sonora-player/Sonora/releases/tag/v1.1.1">Release notes</a></p>
+          <ol>
+            <li>Keep the DMG and checksum file together with their original names. In Terminal, from that folder, run <code>shasum -a 256 -c Sonora_1.1.1_universal.dmg.sha256</code>. Look for <code>OK</code>. Stop if the checksum does not match.</li>
+            <li>Quit the previous version of Sonora. Open the disk image and drag Sonora to Applications. Eject the disk image and launch Sonora from Applications.</li>
+            <li>Mac 1.1.1 has an ad-hoc signature and has not been notarized by Apple. If macOS blocks the first launch, confirm the download source and checksum, then review <a href="https://support.apple.com/en-us/102445">Apple’s security guidance</a>. Do not open a file flagged as damaged or malicious.</li>
+          </ol>
+          <p>In Finder, choose Open With → Sonora, or drop files and folders into the window. Mac 1.1.1 supports WavPack and local waveform caching. Mount a NAS share in Finder and select it under Network in the browser. Keep the cache on a local SSD.</p>
           <h3>SmartScreen</h3>
           <p>
             Windows builds are unsigned. Download from the official release page and compare the SHA-256 checksum with the one published for your package.
@@ -119,7 +122,7 @@
           <h2>Browse folders</h2>
           <ul>
             <li>Parent folder and folder history on the toolbar</li>
-            <li>Locate current file with Ctrl+L</li>
+            <li>Locate the current file with Ctrl+L on Windows or ⌘L on Mac</li>
             <li>Filter box searches names in the current folder</li>
             <li>SCM plays on single click; DCM requires double-click</li>
           </ul>
@@ -173,7 +176,7 @@
           <h2>Visualizations</h2>
           <p>
             Cycle with the toolbar button or F12; right-click to pick a mode:
-            Waveform, Spectrogram (Ctrl+wheel zoom), Waterfall, log/lin analyzers,
+            Waveform, Spectrogram (Ctrl+wheel zoom on Windows, ⌘+wheel on Mac), Waterfall, log/lin analyzers,
             Bars, Oscilloscope. Optional cursor readouts live under Interface preferences.
           </p>
           <h3 id="waveform-cache">Waveform cache</h3>
@@ -215,13 +218,13 @@
         <section id="edit">
           <h2>Selection · Cue · A-B</h2>
           <h3>Drag original files</h3>
-          <p>Drag one or more rows from the file list into Explorer or an audio editor that accepts files. Windows 1.1.2 preserves mapped drive letters and UNC network paths. The destination app needs access to those paths, so check its user account and permissions.</p>
-          <p>The waveform cache contains no playable audio. If your editor cannot access the share, copy the file locally or use the selection handle to render a clip.</p>
+          <p>Drag one or more rows from the file list into Explorer, Finder or an audio editor that accepts files. Windows 1.1.2 preserves mapped drive letters and UNC network paths. The destination app needs access to those paths, so check its user account and permissions.</p>
+          <p>When you copy or drag a hybrid WavPack recording on Mac, Sonora includes the matching <code>.wvc</code> correction file if recognized. The waveform cache contains no playable audio. If your editor cannot access the share, copy the file locally or use the selection handle to render a clip.</p>
           <h3>Work with a selection</h3>
           <ul>
             <li>Drag on the waveform to select; loop, copy to A-B, or export</li>
             <li>Export formats include WAV, float WAV, MP3, OGG, AAC with gain/fades (no ffmpeg)</li>
-            <li>Drag-out handle renders a real clip into Explorer / DAW</li>
+            <li>Drag-out handle renders a clip for Finder, Explorer or a DAW</li>
             <li>Add cues from the toolbar; jump between them</li>
             <li>Set A/B at the playhead and enable A-B Loop</li>
           </ul>
@@ -230,7 +233,7 @@
         <section id="files">
           <h2>Files &amp; batch tools</h2>
           <ul>
-            <li>Cut / copy / paste; rename (F2 — refuses to overwrite an existing name); delete with confirmation to Recycle Bin; Show in Explorer</li>
+            <li>Cut, copy, paste and rename (F2 or Return on Mac). Sonora checks for name conflicts and asks before moving files to the Recycle Bin or Trash. Use Show in Explorer or Show in Finder to locate a file.</li>
             <li>Header column dividers make column resize easier to grab</li>
             <li>
               <strong>Batch Rename</strong>: opens with the File List selection checked;
@@ -243,41 +246,42 @@
         </section>
 
         <section id="prefs">
-          <h2>Preferences (Ctrl+P)</h2>
+          <h2>Preferences (Ctrl+P on Windows, ⌘ + comma on Mac)</h2>
           <ul>
-            <li><strong>Sound</strong> selects the output device and channels. The sample rate follows the device mixer.</li>
+            <li><strong>Sound</strong> selects the output device and channels. The sample rate follows the device mixer. On Mac, Core Audio uses the device rate set in Audio MIDI Setup. Reselect the output device in Sonora after changing that rate.</li>
             <li><strong>Advanced</strong> includes the <a href="#waveform-cache">waveform cache</a> and export dithering.</li>
-            <li><strong>Interface</strong>: theme, density, modules, cursor readouts, taskbar playback indicator</li>
+            <li><strong>Interface</strong>: theme, density, modules, cursor readouts, Windows taskbar playback indicator</li>
             <li><strong>File List</strong>: SCM/DCM, sticky selection, follow active item, LUFS scan mode, columns</li>
             <li><strong>Hotkeys</strong>: view and customize accelerators</li>
             <li><strong>Drag</strong>: clip folder and export format for drag-out</li>
           </ul>
-          <p>Settings stay on the local machine. Use <strong>Help → About Sonora → Open full manual</strong> to read the bundled manual offline. <strong>Help → Check for Updates</strong> checks GitHub Releases. On macOS the app opens the download page.</p>
+          <p>Settings stay on the local machine. Use <strong>Help → About Sonora → Open full manual</strong> to read the bundled manual offline. <strong>Help → Check for Updates</strong> checks GitHub Releases. On Mac, Sonora looks for a compatible disk image and skips Windows-only releases. Confirming an update opens its download page.</p>
         </section>
 
         <section id="keys">
           <h2>Common shortcuts</h2>
-          <p>Defaults may be customized in Preferences → Hotkeys.</p>
+          <p>Customize shortcuts in Preferences → Hotkeys. On Mac, use ⌘O to open a folder, ⌘↑ to go up a level, ⌘R to refresh, ⌘E to export a selection and ⌘⇧R to batch rename.</p>
           <table>
-            <thead><tr><th>Key</th><th>Action</th></tr></thead>
+            <thead><tr><th>Key (Windows / Mac)</th><th>Action</th></tr></thead>
             <tbody>
               <tr><td>Space</td><td>Play / Pause</td></tr>
               <tr><td>← / →</td><td>Seek ~1 s</td></tr>
               <tr><td>Shift+← / →</td><td>Seek ~5 s</td></tr>
               <tr><td>F4</td><td>Toggle Browser</td></tr>
               <tr><td>F12</td><td>Next visualization</td></tr>
-              <tr><td>Ctrl+P</td><td>Preferences</td></tr>
-              <tr><td>Ctrl+L</td><td>Locate current file</td></tr>
-              <tr><td>F2</td><td>Rename</td></tr>
-              <tr><td>Del</td><td>Delete</td></tr>
+              <tr><td>Ctrl+P / ⌘,</td><td>Preferences</td></tr>
+              <tr><td>Ctrl+L / ⌘L</td><td>Locate current file</td></tr>
+              <tr><td>F2 / Return</td><td>Rename</td></tr>
+              <tr><td>Del / ⌘⌫</td><td>Move to Recycle Bin or Trash</td></tr>
+              <tr><td>Ctrl+Enter / ⌘Return</td><td>Show in Explorer or Finder</td></tr>
             </tbody>
           </table>
         </section>
 
         <section id="faq">
           <h2>FAQ</h2>
-          <h3>Blocked by Windows?</h3>
-          <p>Windows may warn about unsigned builds. Verify the source and published checksum before opening a file.</p>
+          <h3>Blocked on first launch?</h3>
+          <p>On Mac, see <a href="#mac">installation and signing</a>. Windows may warn about unsigned builds. Verify the source and published checksum before opening a file.</p>
           <h3>Empty loudness columns?</h3>
           <p>Wait for analysis (visible rows by default) or use Refresh Loudness. File analysis skips audio over 200 MiB, video over 10 minutes or 1 GiB, and video over 100 MiB if the duration is unknown. These limits do not apply to waveform caching. True Peak is analysed only when that column is shown (or exported in CSV). Enable Loudness safe range from the LUFS button if you want green/red marking.</p>
           <h3>LUFS-I differs from my DAW?</h3>

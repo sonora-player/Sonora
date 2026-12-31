@@ -872,13 +872,15 @@
             </div>
             <div class="platform">
               <div class="platform-name">macOS</div>
-              <div class="platform-tag">Universal · Apple silicon and Intel</div>
+              <div class="platform-tag">11+ · Universal · Apple silicon and Intel</div>
               <div class="actions" style="margin-top: 16px">
-                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/tag/v1.0.10">Download for Mac · 1.0.10</a>
+                <a class="btn btn-primary" id="dl-mac" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg">Download for Mac · 1.1.1</a>
+                <a class="btn btn-ghost" id="dl-mac-sha" href="https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256">SHA-256</a>
               </div>
               <p class="warn">
-                Not notarized yet. If Gatekeeper blocks the app, right-click
-                <strong>Sonora</strong> in Finder and choose <strong>Open</strong>.
+                Verify the checksum, open the DMG and drag Sonora to Applications.
+                Mac 1.1.1 is signed ad hoc and has not been notarized by Apple.
+                <a href="guide/en.html#mac">Installation guide</a> · <a href="guide/#mac" lang="zh-Hans">安装说明</a>
               </p>
             </div>
           </div>
@@ -1002,9 +1004,11 @@
         portable.href = port || files + "_portable.exe";
         installer.textContent = setup ? "Download Installer" : "Installer · " + fallback;
         portable.textContent = port ? "Download Portable" : "Portable · " + fallback;
-        if (dmg) {
+        const dmgSha = asset("_universal.dmg.sha256");
+        if (dmg && dmgSha) {
           macLink.href = dmg;
           macLink.textContent = "Download for Mac · " + version;
+          document.getElementById("dl-mac-sha").href = dmgSha;
         }
         document.getElementById("footer-version").textContent =
           setup || port || dmg ? tag : "Windows " + fallback;

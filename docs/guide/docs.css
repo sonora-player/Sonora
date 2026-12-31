@@ -100,7 +100,9 @@ a:hover {
 
 .main {
   padding: 36px 40px 64px;
+  min-width: 0;
   max-width: 820px;
+  overflow-wrap: anywhere;
 }
 
 .page-head {
@@ -150,6 +152,7 @@ section li {
   font-size: 15px;
 }
 
+section ol,
 section ul {
   margin: 10px 0 0;
   padding-left: 1.2em;
@@ -217,7 +220,7 @@ code {
 
 @media (max-width: 860px) {
   .docs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .side {
@@ -229,5 +232,10 @@ code {
 
   .main {
     padding: 28px 20px 48px;
+  }
+
+  th,
+  td {
+    padding: 8px 6px;
   }
 }

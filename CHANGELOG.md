@@ -14,7 +14,15 @@ Windows x64 · [Installer, portable executable and SHA-256 files](https://github
 
 ## 1.1.1
 
-Windows x64 · Installer and portable build. For macOS, see [1.0.10](https://github.com/sonora-player/Sonora/releases/tag/v1.0.10).
+[Windows x64 installer and portable build](https://github.com/sonora-player/Sonora/releases/tag/v1.1.1) · [macOS Universal DMG](https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg) · [Mac SHA-256](https://github.com/sonora-player/Sonora/releases/download/v1.1.1/Sonora_1.1.1_universal.dmg.sha256)
+
+### macOS Universal
+
+- Run the same app on Apple silicon and Intel Macs with macOS 11 or later. After verifying the download, open the disk image and drag Sonora to Applications. This build is signed ad hoc and has not been notarized by Apple.
+- Open files in Finder, use ⌘ shortcuts and copy matching WavPack correction files with the recording. Mounted shares appear under Network. Finder metadata files no longer show up as audio.
+- Avoid reopening fixed-width Core Audio streams when the source channel count changes. Check for Updates skips Windows-only releases.
+
+**中文**　Mac 1.1.1 支持 Apple 芯片与 Intel，最低系统版本为 macOS 11。新增本地波形缓存与 WavPack 支持，改进 Finder 打开与复制、共享卷浏览、快捷键和 Core Audio 播放。核对校验值后，将应用拖入「应用程序」。此版本使用 ad-hoc 签名，未经 Apple 公证。
 
 ### Waveform cache and WavPack
 
